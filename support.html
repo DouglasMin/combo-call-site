@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>지원·피드백 — COMBO CALL</title>
+  <meta name="description" content="COMBO CALL 자주 묻는 질문과 피드백 보내기.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/feedback.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/img/favicon-64.png" width="32" height="32" alt=""><span class="display">COMBO CALL</span></a>
+      <nav class="nav" aria-label="사이트">
+        <a href="support.html" aria-current="page">지원·피드백</a>
+        <a href="privacy.html">개인정보</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="wrap">
+      <span class="kicker display">SUPPORT</span>
+      <h1>지원·피드백</h1>
+      <p class="meta">문의: <a href="mailto:dongik20@naver.com">dongik20@naver.com</a> · Contact (English OK): dongik20@naver.com</p>
+
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>시작 버튼이 눌리지 않아요</summary>
+        <p>AirPods 같은 블루투스 이어폰을 연결해야 시작됩니다. 체육관에서 다른 사람에게 들리지 않도록 안내를 스피커로 내보내지 않습니다. 유선 이어폰은 지금 지원하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>녹화본에 안내 음성이 들어가나요?</summary>
+        <p>앱은 안내 음성을 녹화본에 합성하지 않습니다. 안내는 이어폰으로만 나가고, 녹화본에는 아이폰 마이크로 들어온 현장음이 담깁니다.</p>
+      </details>
+      <details>
+        <summary>영상은 어디에 저장되나요?</summary>
+        <p>촬영이 끝나면 사진 앱에 저장됩니다(추가 전용 권한). 저장에 실패하면 앱의 기록 화면에서 다시 저장할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>번호는 어떻게 읽나요?</summary>
+        <p>표준 1~6을 씁니다. 1 잽, 2 크로스, 3 앞손 훅, 4 뒷손 훅, 5 앞손 어퍼컷, 6 뒷손 어퍼컷. 번호 뒤 b는 바디(예: 3b)입니다. 회피는 SLIP·ROLL·DUCK·PULL을 방향 없이 부릅니다.</p>
+      </details>
+      <details>
+        <summary>어떤 아이폰에서 되나요?</summary>
+        <p>iOS 18 이상 아이폰에서 설치할 수 있습니다. 지금까지 iPhone 16 Pro와 AirPods로 시험했습니다. 다른 기기에서 문제가 있으면 아래 피드백으로 알려 주세요.</p>
+      </details>
+      <details>
+        <summary>TestFlight 베타는 어떻게 참여하나요?</summary>
+        <p>App Store에서 TestFlight 앱을 설치한 뒤 공개 링크를 누르면 됩니다. 베타 빌드는 90일 동안 쓸 수 있고 새 빌드가 나오면 TestFlight가 알려 줍니다. TestFlight 앱에서 화면을 캡처하면 바로 피드백을 보낼 수도 있습니다.</p>
+      </details>
+
+      <h2 id="feedback">피드백 보내기</h2>
+      <p>아래를 채우고 보내기를 누르면 메일 앱이 열립니다. 이 사이트는 입력한 내용을 어디에도 저장하거나 전송하지 않습니다.</p>
+
+      <form class="form" id="feedback-form" novalidate>
+        <fieldset class="kinds">
+          <legend>종류</legend>
+          <label><input type="radio" name="kind" value="버그" checked><span>버그</span></label>
+          <label><input type="radio" name="kind" value="제안"><span>제안</span></label>
+          <label><input type="radio" name="kind" value="질문"><span>질문</span></label>
+          <label><input type="radio" name="kind" value="기타"><span>기타</span></label>
+        </fieldset>
+        <div class="row">
+          <div class="field">
+            <label for="device">아이폰 모델</label>
+            <input id="device" name="device" maxlength="60" placeholder="예: iPhone 15 Pro" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="earphones">이어폰</label>
+            <input id="earphones" name="earphones" maxlength="60" placeholder="예: AirPods Pro 2" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">내용</label>
+          <span class="hint" id="message-hint">무엇을 하다가 어떻게 됐는지 적어 주세요. 2,000자까지.</span>
+          <textarea id="message" name="message" maxlength="2000" required aria-describedby="message-hint"></textarea>
+        </div>
+        <p class="note" id="form-status" role="status" aria-live="polite"></p>
+        <div class="actions">
+          <button class="button button-primary" type="submit">메일 앱으로 보내기</button>
+        </div>
+        <div class="fallback" id="fallback">
+          <p class="note">메일 앱이 열리지 않으면(인스타그램 안 브라우저 등) 아래 내용을 복사해 dongik20@naver.com으로 보내 주세요.</p>
+          <textarea id="fallback-text" readonly aria-label="보낼 내용"></textarea>
+          <div class="actions">
+            <button class="button button-secondary" type="button" id="copy-button">내용 복사</button>
+          </div>
+        </div>
+      </form>
+      <noscript><p class="note">자바스크립트가 꺼져 있으면 dongik20@naver.com으로 직접 메일을 보내 주세요.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="하단">
+        <a href="./">홈</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="mailto:dongik20@naver.com">dongik20@naver.com</a>
+      </nav>
+      <p>© 2026 COMBO CALL · 글꼴 Archivo(SIL OFL 1.1)</p>
+    </div>
+  </footer>
+</body>
+</html>
