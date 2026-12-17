@@ -17,7 +17,6 @@
   --muted: rgb(245 245 245 / 0.62);
   --stroke: rgb(255 255 255 / 0.09);
   --recording: #ff453a;
-  --caution: #ff9f0a;
 
   --font-display: "Archivo", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
@@ -73,17 +72,6 @@ img { display: block; max-width: 100%; height: auto; }
   border-bottom: 1px solid var(--stroke);
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-/* 업데이트·장애 안내 띠. 상단 메뉴 아래에 두고 스크롤하면 함께 지나간다. */
-.notice {
-  background: rgb(255 159 10 / 0.12);
-  border-bottom: 1px solid rgb(255 159 10 / 0.35);
-}
-.notice .wrap {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
-  padding-block: 12px; font-size: 0.92rem; line-height: 1.55; word-break: keep-all;
-}
-.notice strong { color: var(--caution); white-space: nowrap; }
-.notice time { color: var(--muted); white-space: nowrap; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand img { width: 32px; height: 32px; border-radius: 8px; }
 .brand span { font-size: 0.95rem; }
