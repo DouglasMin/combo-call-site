@@ -3,7 +3,7 @@
 (() => {
   "use strict";
 
-  const ADDRESS = "dongik20@naver.com";
+  const ADDRESS = "douglas0703iscool@gmail.com";
   const MAX_MESSAGE = 2000;
   const MAX_FIELD = 60;
 
