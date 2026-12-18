@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://yuykt7670a.execute-api.ap-northeast-2.amazonaws.com; form-action 'none'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>지원·피드백 — COMBO CALL</title>
-  <meta name="description" content="COMBO CALL 자주 묻는 질문과 피드백 보내기.">
+  <meta name="description" content="COMBO CALL 자주 묻는 질문과 의견 게시판.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -37,7 +37,7 @@
       </details>
       <details>
         <summary>“준비 실패: 안내 음성…” 오류가 나와요</summary>
-        <p>1.0.1에서 고쳤습니다. App Store에서 COMBO CALL을 업데이트해 주세요. 업데이트한 뒤에도 같으면 아래 양식으로 알려 주세요.</p>
+        <p>1.0.1에서 고쳤습니다. App Store에서 COMBO CALL을 업데이트해 주세요. 업데이트한 뒤에도 같으면 아래 게시판에 알려 주세요.</p>
       </details>
       <details>
         <summary>녹화본에 안내 음성이 들어가나요?</summary>
@@ -53,52 +53,38 @@
       </details>
       <details>
         <summary>어떤 아이폰에서 되나요?</summary>
-        <p>iOS 18 이상 아이폰에서 설치할 수 있습니다. 지금까지 iPhone 16 Pro와 AirPods로 시험했습니다. 다른 기기에서 문제가 있으면 아래 피드백으로 알려 주세요.</p>
+        <p>iOS 18 이상 아이폰에서 설치할 수 있습니다. 지금까지 iPhone 16 Pro와 AirPods로 시험했습니다. 다른 기기에서 문제가 있으면 아래 게시판에 알려 주세요.</p>
       </details>
       <details>
         <summary>어디서 받나요?</summary>
         <p><a href="https://apps.apple.com/kr/app/combo-call/id6847626203">App Store에서 COMBO CALL 받기</a>를 누르거나, App Store에서 COMBO CALL을 검색하면 됩니다.</p>
       </details>
 
-      <h2 id="feedback">피드백 보내기</h2>
-      <p>아래를 채우고 보내기를 누르면 메일 앱이 열립니다. 이 사이트는 입력한 내용을 어디에도 저장하거나 전송하지 않습니다.</p>
+      <h2 id="feedback">의견 게시판</h2>
+      <p>바라는 기능이나 불편한 점을 남겨 주세요. 다른 분의 의견에 공감을 누르면 다음 업데이트에 무엇을 먼저 넣을지 정하는 데 참고합니다.</p>
 
-      <form class="form" id="feedback-form" novalidate>
-        <fieldset class="kinds">
-          <legend>종류</legend>
-          <label><input type="radio" name="kind" value="버그" checked><span>버그</span></label>
-          <label><input type="radio" name="kind" value="제안"><span>제안</span></label>
-          <label><input type="radio" name="kind" value="질문"><span>질문</span></label>
-          <label><input type="radio" name="kind" value="기타"><span>기타</span></label>
-        </fieldset>
-        <div class="row">
-          <div class="field">
-            <label for="device">아이폰 모델</label>
-            <input id="device" name="device" maxlength="60" placeholder="예: iPhone 15 Pro" autocomplete="off">
+      <section class="board" id="board" aria-label="의견 게시판">
+        <form class="form compose" id="compose" novalidate>
+          <p class="me">내 닉네임 <strong class="display" id="my-nickname">…</strong></p>
+          <label class="visually-hidden" for="post-body">의견</label>
+          <textarea id="post-body" maxlength="500" placeholder="예: 안내 음성 속도를 조절하고 싶어요" aria-describedby="post-note"></textarea>
+          <div class="compose-foot">
+            <span class="hint" id="char-count" aria-live="off">0/500</span>
+            <button class="button button-primary" type="submit" id="post-submit" disabled>남기기</button>
           </div>
-          <div class="field">
-            <label for="earphones">이어폰</label>
-            <input id="earphones" name="earphones" maxlength="60" placeholder="예: AirPods Pro 2" autocomplete="off">
-          </div>
+          <p class="note" id="post-note">닉네임과 글은 모두에게 공개됩니다. 이름·연락처 같은 개인정보는 적지 마세요. 개인적인 문의는 페이지 아래 메일로 보내 주세요.</p>
+          <p class="note" id="board-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="board-tools" role="group" aria-label="정렬">
+          <button type="button" class="sort" data-sort="new" aria-pressed="true">최신순</button>
+          <button type="button" class="sort" data-sort="likes" aria-pressed="false">공감순</button>
         </div>
-        <div class="field">
-          <label for="message">내용</label>
-          <span class="hint" id="message-hint">무엇을 하다가 어떻게 됐는지 적어 주세요. 2,000자까지.</span>
-          <textarea id="message" name="message" maxlength="2000" required aria-describedby="message-hint"></textarea>
-        </div>
-        <p class="note" id="form-status" role="status" aria-live="polite"></p>
-        <div class="actions">
-          <button class="button button-primary" type="submit">메일 앱으로 보내기</button>
-        </div>
-        <div class="fallback" id="fallback">
-          <p class="note">메일 앱이 열리지 않으면(인스타그램 안 브라우저 등) 아래 내용을 복사해 douglas0703iscool@gmail.com으로 보내 주세요.</p>
-          <textarea id="fallback-text" readonly aria-label="보낼 내용"></textarea>
-          <div class="actions">
-            <button class="button button-secondary" type="button" id="copy-button">내용 복사</button>
-          </div>
-        </div>
-      </form>
-      <noscript><p class="note">자바스크립트가 꺼져 있으면 douglas0703iscool@gmail.com으로 직접 메일을 보내 주세요.</p></noscript>
+        <ol class="posts" id="posts">
+          <li class="post-empty">불러오는 중…</li>
+        </ol>
+      </section>
+      <noscript><p class="note">자바스크립트가 꺼져 있으면 게시판을 쓸 수 없습니다. 페이지 아래 메일로 보내 주세요.</p></noscript>
     </div>
   </main>
 
