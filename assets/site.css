@@ -202,7 +202,9 @@ h2 { font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem); line-height: 1.25; margin
 .doc h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem); margin-top: 0.6rem; }
 .doc h2 { font-size: 1.3rem; margin: 2.6rem 0 0.8rem; }
 .doc p, .doc li { color: rgb(245 245 245 / 0.82); }
-.doc ul { padding-left: 1.2rem; }
+.doc ul, .doc ol { padding-left: 1.2rem; }
+.doc table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+.doc th, .doc td { padding: 0.6rem 0.8rem 0.6rem 0; border-bottom: 1px solid rgb(245 245 245 / 0.16); text-align: left; vertical-align: top; color: rgb(245 245 245 / 0.82); }
 .meta { color: var(--muted); font-size: 0.9rem; }
 .lang-divider { margin: 4rem 0 0; padding-top: 2rem; border-top: 1px solid var(--stroke); }
 
