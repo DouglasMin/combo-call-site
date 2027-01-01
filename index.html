@@ -3,19 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; media-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>COMBO CALL — 이어폰이 콤비를 불러 주는 복싱 연습 앱</title>
-  <meta name="description" content="콤비를 번호로 넣으면 이어폰이나 스피커로 불러 주고, 아이폰은 연습 장면을 찍어 사진 앱에 저장합니다. 녹화본에 안내 음성을 합성하지 않습니다.">
+  <title>COMBO CALL — 콤비를 불러 주는 복싱 연습 앱</title>
+  <meta name="description" content="복싱 콤비는 귀로 듣고, 촬영은 앱에 맡기세요. 콤비를 번호로 넣으면 이어폰이나 스피커로 불러 주고, 연습 장면을 찍어 저장합니다. 무료이고 연습은 로그인 없이 됩니다.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="COMBO CALL">
-  <meta property="og:description" content="이어폰이 콤비 번호를 불러 주고, 아이폰은 알아서 찍는다.">
+  <meta property="og:description" content="복싱 콤비는 귀로 듣고, 촬영은 앱에 맡겨.">
   <meta property="og:image" content="https://douglasmin.github.io/combo-call-site/assets/img/og.jpg">
   <meta property="og:url" content="https://douglasmin.github.io/combo-call-site/">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/home.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -29,99 +31,117 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-texture display" aria-hidden="true">
-        <span>1 2 SLIP 6 3b 2 ROLL 3</span>
-        <span>DUCK 6 3 2 PULL 1 2 3b</span>
-        <span>3 2 ROLL 1 6 3 2 SLIP 2</span>
-      </div>
-      <div class="wrap">
+    <section class="top" aria-labelledby="hero-title">
+      <div class="wrap top-grid">
         <div>
-          <span class="kicker display">BOXING COMBO CALLER</span>
-          <h1 id="hero-title">이어폰이 <em>콤비</em>를 불러 주고,<br>아이폰은 알아서 찍는다.</h1>
-          <p class="lede">번호로 콤비를 넣고 시작만 누르세요. 이어폰이나 스피커로 콤비를 불러 주고 수행·휴식·세트를 세는 동안, 아이폰은 연습 장면을 찍어 사진 앱에 저장합니다.</p>
-          <ul class="combo-line display" aria-label="예시 콤비 1, 2, 슬립, 6">
-            <li>1</li><li>2</li><li class="evasion">SLIP</li><li>6</li>
-          </ul>
+          <h1 id="hero-title" class="shout">복싱 콤비는<br>귀로 듣고,<br><em>촬영은 앱에<br>맡겨.</em></h1>
+          <p class="lede">콤비를 번호로 넣고 시작만 누르세요. 코치처럼 콤비를 불러 주고, 수행과 휴식을 세고, 연습 장면까지 찍어 둡니다.</p>
           <div class="actions">
             <a class="button button-primary" href="https://apps.apple.com/kr/app/combo-call/id6847626203">App Store에서 받기</a>
-            <a class="button button-secondary" href="support.html#feedback">의견 남기기</a>
+            <a class="button button-secondary" href="https://play.google.com/store/apps/details?id=app.combocall">Google Play에서 받기</a>
           </div>
-          <p class="note">iOS 18 이상 아이폰에서 쓸 수 있습니다. 블루투스 이어폰이 없으면 아이폰 스피커로 들으세요.</p>
+          <p class="note">무료 · 연습과 녹화는 로그인 없이 · iOS 18 이상, Android 10 이상</p>
         </div>
-        <div class="device-stage">
-          <div class="phone">
-            <img src="assets/img/camera-evasion.jpg" width="506" height="1100" alt="촬영 화면. 녹화 중 표시와 함께 콤비 1, 2, 슬립, 2가 크게 보인다." fetchpriority="high">
-          </div>
+        <figure class="reel">
+          <video id="reel" width="720" height="1280" muted loop playsinline preload="metadata" poster="assets/media/combo-call-poster.jpg" aria-label="권투 선수가 구령에 맞춰 1, 2, 슬립, 2를 치고 COMBO CALL 로고로 바뀌는 애니메이션">
+            <source src="assets/media/combo-call.mp4" type="video/mp4">
+          </video>
+          <figcaption class="reel-controls">
+            <button type="button" id="reel-play">재생</button>
+            <button type="button" id="reel-sound" aria-pressed="false">소리 켜기</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slab listen" aria-labelledby="listen-title">
+      <div class="wrap">
+        <h2 id="listen-title" class="shout">3초만 들어 보세요.</h2>
+        <p class="slab-lede">앱에 들어 있는 음성 그대로입니다. 부르는 방식은 연습 전에 고릅니다.</p>
+        <ol class="call display" id="call" aria-label="예시 콤비 1, 2, 위빙, 3, 5">
+          <li>1</li><li>2</li><li class="word">ROLL</li><li>3</li><li>5</li>
+        </ol>
+        <p class="call-text" id="call-text" aria-live="polite">원, 투, 위빙, 쓰리, 파이브</p>
+        <div class="voices" role="group" aria-label="부르는 방식을 골라 듣기">
+          <button type="button" data-call="numbers">번호</button>
+          <button type="button" data-call="names">길게</button>
+          <button type="button" data-call="short">짧게</button>
+          <button type="button" data-call="english">영어</button>
         </div>
       </div>
     </section>
 
-    <section class="block" aria-labelledby="how-title">
+    <section class="features" aria-label="기능">
       <div class="wrap">
-        <p class="section-label display">HOW IT WORKS</p>
-        <h2 id="how-title">세 단계면 끝납니다</h2>
-        <ol class="steps">
-          <li>
-            <span class="num display">01</span>
-            <h3>콤비를 번호로 넣기</h3>
-            <p>1 2 3b 2처럼 번호로 입력합니다. 회피 SLIP·ROLL·DUCK·PULL도 같은 칸에 넣습니다.</p>
-          </li>
-          <li>
-            <span class="num display">02</span>
-            <h3>이어폰이나 스피커로 시작</h3>
-            <p>"Combo one … one, two, slip, six"를 불러 주고 수행 시간·휴식·세트를 셉니다. 리허설 뒤에 본 촬영만 녹화할 수도 있습니다.</p>
-          </li>
-          <li>
-            <span class="num display">03</span>
-            <h3>끝나면 사진 앱에</h3>
-            <p>이어폰으로 들으면 안내 음성 없이 현장음만 담깁니다. 스피커로 들으면 안내 음성도 함께 녹음됩니다.</p>
-          </li>
-        </ol>
+        <article class="feature">
+          <div>
+            <h2 class="shout">찍는다<span>.</span></h2>
+            <p>휴대폰을 세워 두면 연습 장면을 찍어 사진 앱이나 갤러리에 저장합니다. 전면과 후면 카메라를 고를 수 있습니다.</p>
+            <p class="quiet">이어폰으로 들으면 영상에는 현장음만 담깁니다. 스피커로 들으면 안내 음성도 함께 녹음됩니다.</p>
+          </div>
+          <div class="screen"><img src="assets/img/screen-camera.jpg" width="600" height="1304" alt="촬영 화면. 녹화 중 표시와 콤비 1, 2, 슬립, 2가 크게 보인다." loading="lazy"></div>
+        </article>
+        <article class="feature is-flipped">
+          <div>
+            <h2 class="shout">고른다<span>.</span></h2>
+            <p>무엇부터 칠지 모르겠다면 초급, 중급, 상급 추천 루틴을 바로 시작하세요. 이번 주 콤비는 매주 새로 바뀝니다.</p>
+            <p class="quiet">직접 만들 때는 번호와 회피를 눌러 넣습니다. 한 콤비에 8개까지 됩니다.</p>
+          </div>
+          <div class="pair"><div class="screen"><img src="assets/img/screen-mission.jpg" width="600" height="1304" alt="이번 주 콤비 화면. 초급, 중급, 상급 콤비가 하나씩 있다." loading="lazy"></div><div class="screen is-behind"><img src="assets/img/screen-editor.jpg" width="600" height="1304" alt="콤비 입력 화면. 번호와 회피, 막기, 발 동작 키가 있다." loading="lazy"></div></div>
+        </article>
+        <article class="feature">
+          <div>
+            <h2 class="shout">나눈다<span>.</span></h2>
+            <p>다른 사람의 콤비를 구경하고, 눌러서 바로 연습하세요. 내 콤비를 올리면 이번 주 랭킹에도 오를 수 있습니다.</p>
+            <p class="quiet">구경과 연습은 로그인 없이 됩니다. 올리기와 좋아요만 로그인이 필요하고, 만 14세부터 쓸 수 있습니다. 화면 속 닉네임과 숫자는 예시입니다.</p>
+          </div>
+          <div class="pair"><div class="screen"><img src="assets/img/screen-feed.jpg" width="600" height="1304" alt="모두의 콤비 피드. 콤비마다 좋아요, 담기, 연습 버튼이 있다." loading="lazy"></div><div class="screen is-behind"><img src="assets/img/screen-ranking.jpg" width="600" height="1304" alt="이번 주 랭킹. 1위부터 3위까지 시상대로 보인다." loading="lazy"></div></div>
+        </article>
       </div>
     </section>
 
     <section class="block" aria-labelledby="numbers-title">
       <div class="wrap">
-        <p class="section-label display">NUMBERS</p>
-        <h2 id="numbers-title">표준 번호 체계</h2>
-        <dl class="legend">
+        <h2 id="numbers-title" class="shout">번호만 알면 됩니다.</h2>
+        <dl class="codes">
           <div><dt class="display">1</dt><dd>잽</dd></div>
           <div><dt class="display">2</dt><dd>카운터</dd></div>
           <div><dt class="display">3</dt><dd>앞손 훅</dd></div>
           <div><dt class="display">4</dt><dd>뒷손 훅</dd></div>
-          <div><dt class="display">5</dt><dd>앞손 어퍼컷</dd></div>
-          <div><dt class="display">6</dt><dd>뒷손 어퍼컷</dd></div>
-          <div><dt class="display">3b</dt><dd>번호 뒤 b는 바디</dd></div>
-          <div><dt class="display evasion">SLIP</dt><dd>옆으로 비키기</dd></div>
-          <div><dt class="display evasion">ROLL</dt><dd>U자로 굴러 피하기</dd></div>
-          <div><dt class="display evasion">DUCK</dt><dd>숙여 피하기</dd></div>
-          <div><dt class="display evasion">PULL</dt><dd>뒤로 빼기</dd></div>
+          <div><dt class="display">5</dt><dd>앞손 어퍼</dd></div>
+          <div><dt class="display">6</dt><dd>뒷손 어퍼</dd></div>
+          <div><dt class="display">3b</dt><dd>b는 바디</dd></div>
+          <div class="word"><dt class="display">SLIP</dt><dd>슬립</dd></div>
+          <div class="word"><dt class="display">ROLL</dt><dd>위빙</dd></div>
+          <div class="word"><dt class="display">DUCK</dt><dd>더킹</dd></div>
+          <div class="word"><dt class="display">PULL</dt><dd>풀</dd></div>
+          <div class="word"><dt class="display">BLOCK</dt><dd>블락</dd></div>
+          <div class="word"><dt class="display">PIVOT</dt><dd>피벗</dd></div>
+          <div class="word"><dt class="display">BACKSTEP</dt><dd>백스텝</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="block" aria-labelledby="promise-title">
+    <section class="block" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <h2 id="faq-title" class="shout">영상은<br>내 폰에만.</h2>
+        <div>
+          <details open><summary>영상이나 연습 기록이 어디로 보내지나요?</summary><p>아니요. 영상과 연습 기록은 휴대폰에만 있고 개발자에게 오지 않습니다. 커뮤니티에 로그인하면 닉네임과 올린 콤비 같은 정보만 서버에 저장합니다. <a href="privacy.html">개인정보 처리방침</a></p></details>
+          <details><summary>블루투스 이어폰이 꼭 있어야 하나요?</summary><p>없어도 됩니다. 소리 출력을 스피커로 고르면 휴대폰 스피커로 불러 줍니다.</p></details>
+          <details><summary>인터넷이 없어도 되나요?</summary><p>연습, 음성 안내, 녹화는 인터넷 없이 됩니다. 모두의 콤비를 볼 때만 연결이 필요합니다.</p></details>
+          <details><summary>돈을 내야 하나요?</summary><p>아니요. 무료이고 광고도 없습니다.</p></details>
+          <p class="more"><a href="support.html">질문 더 보기와 의견 남기기</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slab finish" aria-labelledby="finish-title">
       <div class="wrap">
-        <p class="section-label display">PROMISE</p>
-        <h2 id="promise-title">지키는 것</h2>
-        <div class="split">
-          <div class="panel">
-            <h3>내 영상은 내 폰에만</h3>
-            <ul class="checks">
-              <li>연습과 녹화는 로그인 없이 됩니다.</li>
-              <li>영상과 연습 기록을 개발자에게 보내지 않습니다.</li>
-              <li>녹화본에 안내 음성이나 화면을 합성하지 않습니다.</li>
-            </ul>
-          </div>
-          <div class="panel">
-            <h3>필요한 것</h3>
-            <ul class="checks">
-              <li>iOS 18 이상 아이폰</li>
-              <li>AirPods 같은 블루투스 이어폰(없으면 아이폰 스피커)</li>
-              <li>사진 앱 저장 허용(추가만)</li>
-            </ul>
-          </div>
+        <img src="assets/img/icon-512.png" width="112" height="112" alt="" loading="lazy">
+        <h2 id="finish-title" class="shout">소리 켜고, 따라 쳐!</h2>
+        <div class="actions">
+          <a class="button button-dark" href="https://apps.apple.com/kr/app/combo-call/id6847626203">App Store에서 받기</a>
+          <a class="button button-dark" href="https://play.google.com/store/apps/details?id=app.combocall">Google Play에서 받기</a>
         </div>
       </div>
     </section>
@@ -132,9 +152,10 @@
       <nav aria-label="하단">
         <a href="support.html">지원·피드백</a>
         <a href="privacy.html">개인정보 처리방침</a>
+        <a href="terms.html">이용 규칙</a>
         <a href="mailto:douglas0703iscool@gmail.com">douglas0703iscool@gmail.com</a>
       </nav>
-      <p>© 2026 COMBO CALL · 글꼴 Archivo(SIL OFL 1.1)</p>
+      <p>© 2026–2027 COMBO CALL · 글꼴 Archivo(SIL OFL 1.1)</p>
     </div>
   </footer>
 </body>
